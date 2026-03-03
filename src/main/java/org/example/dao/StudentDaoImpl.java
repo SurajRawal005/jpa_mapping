@@ -112,18 +112,32 @@ public class StudentDaoImpl implements StudentDao {
         tx.begin();
 
         Student student = em.find(Student.class, studentId);
+        if (student == null) {
+            tx.rollback();
+            throw new IllegalArgumentException("Student not found");
+        }
+
         Laptop newLaptop = em.find(Laptop.class, newLaptopId);
 
-        if (student != null && newLaptop != null) {
-
-            Laptop oldLaptop = student.getLaptop();
-            if (oldLaptop != null) {
-                oldLaptop.setStudent(null);
-            }
-
-            student.setLaptop(newLaptop);
-            newLaptop.setStudent(student);
+        if (newLaptop == null) {
+            newLaptop = new Laptop();
+            newLaptop.setBrand("AutoCreated");
+            newLaptop.setPrice(50000);
+            em.persist(newLaptop);
         }
+
+        Laptop oldLaptop = student.getLaptop();
+        if (oldLaptop != null) {
+            oldLaptop.setStudent(null);
+        }
+
+        Student existingStudent = newLaptop.getStudent();
+        if (existingStudent != null) {
+            existingStudent.setLaptop(null);
+        }
+
+        student.setLaptop(newLaptop);
+        newLaptop.setStudent(student);
 
         tx.commit();
     }

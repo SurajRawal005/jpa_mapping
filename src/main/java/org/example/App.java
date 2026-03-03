@@ -26,7 +26,7 @@ public class App {
         dao.updateLaptopBrand(1, "Asus");
         dao.updateStudentCourse(1, "Computer Science");
 
-        dao.changeLaptopForStudent(1, 2);
+        dao.changeLaptopForStudent(1, 4);
         dao.removeLaptopFromStudent(2);
         dao.deleteStudentAndLaptop(3);
 
